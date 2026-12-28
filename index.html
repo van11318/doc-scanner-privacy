@@ -1,166 +1,637 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chính sách Quyền riêng tư – Doc Scanner PDF (ATG.Ai Studio)</title>
   <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --primary: #0f62fe;
+      --primary-soft: #e0ecff;
+      --navy: #0b1c3d;
+      --border: #e2e8f0;
+      --meta-bg: #f8fafc;
+    }
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.65;
-      color: #1e293b;
-      max-width: 820px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      line-height: 1.68;
+      color: var(--text);
+      max-width: 860px;
       margin: 0 auto;
-      padding: 24px 16px;
-      background: #f1f5f9;
+      padding: 20px 14px 40px;
+      background: var(--bg);
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px;
+      border-radius: 14px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+      margin-bottom: 16px;
+    }
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
     }
     .card {
-      background: #ffffff;
-      padding: 30px 26px;
-      border-radius: 16px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      background: var(--card);
+      padding: 28px 24px;
+      border-radius: 18px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
     }
     h1 {
-      color: #0b1c3d;
-      font-size: 1.55rem;
-      border-bottom: 2px solid #e2e8f0;
+      color: var(--navy);
+      font-size: 1.5rem;
+      border-bottom: 2px solid var(--border);
       padding-bottom: 12px;
-      margin-top: 0;
+      margin: 0 0 14px;
     }
     h2 {
-      color: #0f62fe;
-      font-size: 1.12rem;
-      margin-top: 22px;
+      color: var(--primary);
+      font-size: 1.08rem;
+      margin: 22px 0 8px;
     }
     p, li {
       color: #334155;
       font-size: 0.96rem;
     }
-    .badge {
-      display: inline-block;
-      background: #e0f2fe;
-      color: #0369a1;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+    ul {
+      padding-inline-start: 22px;
+      margin: 6px 0 12px;
     }
+    li { margin-bottom: 6px; }
     .meta {
-      background: #f8fafc;
-      border-left: 3px solid #0f62fe;
-      padding: 10px 14px;
-      border-radius: 6px;
-      font-size: 0.92rem;
-      margin: 12px 0 18px;
+      background: var(--meta-bg);
+      border-inline-start: 3px solid var(--primary);
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin: 10px 0 18px;
+      display: grid;
+      gap: 3px;
     }
-    .lang-divider {
-      margin: 38px 0;
-      border-top: 2px dashed #cbd5e1;
+    .note {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-top: 18px;
     }
     code {
       background: #f1f5f9;
       color: #0f172a;
       padding: 2px 6px;
       border-radius: 4px;
-      font-size: 0.9em;
+      font-size: 0.88em;
     }
-    a {
-      color: #0f62fe;
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: #64748b;
+      text-align: center;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <span class="badge">ATG.Ai Studio</span>
-    <h1>Chính sách Quyền riêng tư – Doc Scanner PDF</h1>
-    <div class="meta">
-      <div><strong>Cập nhật lần cuối:</strong> 27/12/2026</div>
-      <div><strong>Tên gói ứng dụng (Package Name):</strong> <code>com.trungvan.docscannerpdf</code></div>
-      <div><strong>Nhà phát triển:</strong> Nguyễn Trung Vận (ATG.Ai Studio)</div>
-    </div>
-    <p>Ứng dụng <strong>Doc Scanner PDF</strong> được phát triển bởi <strong>Nguyễn Trung Vận (ATG.Ai Studio)</strong>. Chúng tôi tôn trọng và cam kết bảo vệ tối đa quyền riêng tư của người dùng.</p>
-
-    <h2>1. Xử lý tài liệu ngoại tuyến (Offline)</h2>
-    <p>Toàn bộ ảnh chụp từ Camera, ảnh chọn từ Thư viện, ảnh CCCD/GPLX ghép 2 mặt và tệp PDF xuất ra đều được <strong>xử lý trực tiếp trên thiết bị của bạn</strong>. Ứng dụng không tải lên, không lưu trữ và không chia sẻ nội dung tài liệu cá nhân của bạn lên máy chủ bên ngoài.</p>
-
-    <h2>2. Các quyền truy cập ứng dụng</h2>
-    <ul>
-      <li><strong>Camera:</strong> chỉ dùng để quét tài liệu, thẻ và căn chỉnh góc theo thao tác chủ động của bạn.</li>
-      <li><strong>Thư viện ảnh / Bộ nhớ:</strong> chỉ dùng để chọn ảnh chuyển sang PDF và lưu hoặc chia sẻ tệp đã tạo.</li>
-      <li><strong>Thông báo (Notifications):</strong> tùy chọn, dùng để nhắc nhở tự động dọn dẹp bản dự phòng cũ trước khi xóa.</li>
-      <li><strong>Sinh trắc học / Mã PIN:</strong> tùy chọn, dùng để khóa bảo vệ thư mục dự phòng cục bộ trên thiết bị (dữ liệu vân tay/khuôn mặt do hệ điều hành Android quản lý, ứng dụng không thu thập hay lưu trữ).</li>
-    </ul>
-
-    <h2>3. Lưu trữ cục bộ, Tự động xóa 30 ngày &amp; Quyền xóa dữ liệu</h2>
-    <ul>
-      <li><strong>Bản dự phòng 30 ngày:</strong> Các bản PDF dự phòng chỉ được lưu cục bộ trên thiết bị. Khi bật chế độ tự động dọn dẹp trong Cài đặt, ứng dụng sẽ gửi thông báo nhắc nhở vào <strong>ngày thứ 27–29</strong> và tự động xóa bản dự phòng cũ khi đủ <strong>30 ngày</strong>.</li>
-      <li><strong>Không tài khoản &amp; Xóa dữ liệu ngay lập tức:</strong> Ứng dụng không yêu cầu đăng nhập và không lưu dữ liệu trên máy chủ riêng. Bạn có thể xóa toàn bộ dữ liệu bất cứ lúc nào bằng cách xóa tệp trong ứng dụng, xóa dữ liệu bộ nhớ ứng dụng trong Cài đặt Android, hoặc gỡ cài đặt ứng dụng.</li>
-      <li><strong>Kiểm soát mã quảng cáo:</strong> Bạn có thể đặt lại hoặc tắt cá nhân hóa mã định danh quảng cáo (Advertising ID) trong mục <em>Cài đặt Android &rarr; Google &rarr; Quảng cáo</em>.</li>
-    </ul>
-
-    <h2>4. Dịch vụ &amp; SDK bên thứ ba</h2>
-    <p>Phiên bản miễn phí tích hợp các SDK chính thức từ Google theo <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách quyền riêng tư của Google</a>:</p>
-    <ul>
-      <li><strong>Google AdMob:</strong> hiển thị quảng cáo biểu ngữ, quảng cáo xen kẽ và quảng cáo có thưởng; có thể thu thập mã định danh quảng cáo (Advertising ID), App Set ID và dữ liệu chẩn đoán ẩn danh để phân phối quảng cáo và chống gian lận.</li>
-      <li><strong>Google Play Services / ML Kit:</strong> hỗ trợ nhận diện văn bản (OCR) và phát hiện tài liệu ngay trên thiết bị; dịch vụ nền của Google có thể thu thập dữ liệu chẩn đoán kỹ thuật ẩn danh nhằm duy trì hoạt động ổn định.</li>
-      <li><strong>Google Play Billing:</strong> khi tính năng Gói Pro được kích hoạt, mọi giao dịch mua gói thuê bao, gia hạn tự động, quản lý hoặc hủy gói đều được xử lý bảo mật trực tiếp qua Google Play. Ứng dụng không lưu trữ thông tin thẻ thanh toán.</li>
-    </ul>
-
-    <h2>5. Quyền riêng tư của trẻ em</h2>
-    <p>Ứng dụng không hướng tới trẻ em dưới 13 tuổi và không chủ đích thu thập dữ liệu cá nhân từ trẻ em. Nếu bạn phát hiện có dữ liệu cá nhân của trẻ em được cung cấp ngoài ý muốn, vui lòng liên hệ qua email bên dưới để được hỗ trợ kịp thời.</p>
-
-    <h2>6. Liên hệ hỗ trợ</h2>
-    <ul>
-      <li><strong>Email hỗ trợ:</strong> <a href="mailto:atg.aitech@gmail.com">atg.aitech@gmail.com</a></li>
-      <li><strong>Địa chỉ:</strong> Bình Sơn, Quảng Ngãi, Việt Nam</li>
-    </ul>
-
-    <div class="lang-divider"></div>
-
-    <span class="badge">ATG.Ai Studio</span>
-    <h1>Privacy Policy – Doc Scanner PDF</h1>
-    <div class="meta">
-      <div><strong>Last updated:</strong> December 27, 2026</div>
-      <div><strong>Package Name:</strong> <code>com.trungvan.docscannerpdf</code></div>
-      <div><strong>Developer:</strong> Nguyen Trung Van (ATG.Ai Studio)</div>
-    </div>
-    <p><strong>Doc Scanner PDF</strong> is developed by <strong>Nguyen Trung Van (ATG.Ai Studio)</strong>. We respect your privacy and are committed to keeping your documents safe.</p>
-
-    <h2>1. Offline Document Processing</h2>
-    <p>All photos captured via Camera, selected from your Photo Gallery, merged ID/driver license pages, and exported PDFs are <strong>processed locally on your device</strong>. We do not upload, store, or transmit your personal document content to external servers.</p>
-
-    <h2>2. App Permissions</h2>
-    <ul>
-      <li><strong>Camera:</strong> used solely to capture documents and cards upon your action.</li>
-      <li><strong>Photo Gallery / Storage:</strong> used to import images to convert to PDF and save or share exported files.</li>
-      <li><strong>Notifications:</strong> optional, used to remind you before scheduled local backup cleanup.</li>
-      <li><strong>Biometrics / PIN:</strong> optional, used to lock your local backup folder on device (biometric verification is handled securely by Android OS; the app never collects or stores biometric data).</li>
-    </ul>
-
-    <h2>3. Local Storage, 30-Day Auto-Delete &amp; Data Deletion</h2>
-    <ul>
-      <li><strong>30-day backup cleanup:</strong> Backup PDFs remain strictly on your device. When auto-cleanup is enabled in Settings, the app notifies you on <strong>days 27–29</strong> and automatically removes backup files that reach <strong>30 days</strong> of age.</li>
-      <li><strong>No account &amp; instant deletion:</strong> The app does not require user accounts and stores no data on external servers. You can delete all app data at any time by removing files inside the app, clearing app storage in Android Settings, or uninstalling the app.</li>
-      <li><strong>Ad identifier controls:</strong> You can reset or limit personalized advertising using your Advertising ID in <em>Android Settings &rarr; Google &rarr; Ads</em>.</li>
-    </ul>
-
-    <h2>4. Third-Party Services &amp; SDKs</h2>
-    <p>The free tier integrates official Google SDKs governed by the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>:</p>
-    <ul>
-      <li><strong>Google AdMob:</strong> serves banner, interstitial, and rewarded ads; may collect your Advertising ID, App Set ID, and anonymous diagnostics for ad delivery and fraud prevention.</li>
-      <li><strong>Google Play Services / ML Kit:</strong> powers on-device text recognition (OCR) and document detection; Google Play Services may collect anonymous technical diagnostics to keep the SDK operating reliably.</li>
-      <li><strong>Google Play Billing:</strong> when Pro subscriptions are enabled, purchases, auto-renewals, and subscription management or cancellations are processed securely via Google Play. We never store payment card details.</li>
-    </ul>
-
-    <h2>5. Children's Privacy</h2>
-    <p>This app is not directed at children under 13 years of age and does not knowingly collect personal information from children. If you believe a child has provided personal data unintentionally, please contact us using the email below.</p>
-
-    <h2>6. Contact</h2>
-    <ul>
-      <li><strong>Support Email:</strong> <a href="mailto:atg.aitech@gmail.com">atg.aitech@gmail.com</a></li>
-      <li><strong>Location:</strong> Binh Son, Quang Ngai, Vietnam</li>
-    </ul>
+  <div class="topbar">
+    <span class="badge">ATG.Ai Studio &bull; Doc Scanner PDF</span>
   </div>
+
+  <nav class="lang-bar" id="langBar" aria-label="Language switcher"></nav>
+
+  <main class="card" id="content"></main>
+
+  <script>
+    const LANGS = [
+      { code: "vi", label: "Tiếng Việt", dir: "ltr" },
+      { code: "en", label: "English", dir: "ltr" },
+      { code: "zh", label: "中文 (简体)", dir: "ltr" },
+      { code: "es", label: "Español", dir: "ltr" },
+      { code: "hi", label: "हिन्दी", dir: "ltr" },
+      { code: "ar", label: "العربية", dir: "rtl" },
+      { code: "fr", label: "Français", dir: "ltr" },
+      { code: "ru", label: "Русский", dir: "ltr" },
+      { code: "ja", label: "日本語", dir: "ltr" },
+      { code: "ko", label: "한국어", dir: "ltr" }
+    ];
+
+    const EMAIL = "atg.aitech@gmail.com";
+    const PKG = "com.trungvan.docscannerpdf";
+
+    const POLICIES = {
+      vi: {
+        title: "Chính sách Quyền riêng tư – Doc Scanner PDF",
+        updatedLabel: "Cập nhật lần cuối:",
+        updatedDate: "28/12/2026",
+        pkgLabel: "Tên gói ứng dụng:",
+        devLabel: "Nhà phát triển:",
+        devValue: "Nguyễn Trung Vận (ATG.Ai Studio)",
+        intro: "<strong>Doc Scanner PDF</strong> là tiện ích quét tài liệu, ghép thẻ 2 mặt lên A4 và xem/xuất PDF gọn nhẹ do <strong>Nguyễn Trung Vận (ATG.Ai Studio)</strong> phát triển. Chúng tôi cam kết bảo vệ tối đa quyền riêng tư của bạn.",
+        s1t: "1. Xử lý tài liệu 100% ngoại tuyến (Offline)",
+        s1p: "Mọi ảnh chụp từ Camera, ảnh chọn từ Thư viện, ảnh CCCD/GPLX ghép 2 mặt và tệp PDF xuất ra đều được <strong>xử lý trực tiếp trên thiết bị của bạn</strong>. Ứng dụng không tải lên, không lưu trữ và không chia sẻ nội dung tài liệu cá nhân lên bất kỳ máy chủ bên ngoài nào.",
+        s2t: "2. Các quyền truy cập ứng dụng",
+        s2l: [
+          "<strong>Camera:</strong> chỉ dùng để quét tài liệu, thẻ và tự nhận diện 4 góc theo thao tác của bạn.",
+          "<strong>Thư viện ảnh / Bộ nhớ:</strong> dùng để nhập ảnh chuyển sang PDF, mở tệp PDF có sẵn và lưu hoặc chia sẻ tệp.",
+          "<strong>Thông báo (Notifications):</strong> tùy chọn, nhắc nhở trước khi tự động xóa bản dự phòng cũ.",
+          "<strong>Sinh trắc học / Mã PIN:</strong> tùy chọn, khóa thư mục dự phòng cục bộ trên máy (dữ liệu vân tay/khuôn mặt do Android quản lý, ứng dụng không thu thập hay lưu trữ)."
+        ],
+        s3t: "3. Lưu trữ cục bộ, Tự động xóa 30 ngày &amp; Quyền xóa dữ liệu",
+        s3l: [
+          "<strong>Tự động dọn dẹp 30 ngày:</strong> Khi bật trong Cài đặt, ứng dụng gửi nhắc nhở vào <strong>ngày thứ 27–29</strong> và tự động xóa các bản PDF dự phòng cục bộ đủ <strong>30 ngày</strong> để tiết kiệm bộ nhớ.",
+          "<strong>Không tài khoản &amp; xóa dữ liệu ngay:</strong> Ứng dụng không yêu cầu đăng nhập. Bạn có thể xóa toàn bộ dữ liệu bất cứ lúc nào bằng cách xóa tệp trong app, xóa dữ liệu bộ nhớ trong Cài đặt Android, hoặc gỡ cài đặt ứng dụng.",
+          "<strong>Kiểm soát quảng cáo:</strong> Bạn có thể đặt lại hoặc tắt cá nhân hóa quảng cáo tại <em>Cài đặt Android &rarr; Google &rarr; Quảng cáo</em>."
+        ],
+        s4t: "4. Dịch vụ &amp; SDK bên thứ ba",
+        s4p: "Phiên bản miễn phí tích hợp các SDK chính thức của Google theo <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener\">Chính sách quyền riêng tư của Google</a>:",
+        s4l: [
+          "<strong>Google AdMob:</strong> hiển thị quảng cáo biểu ngữ, xen kẽ và có thưởng; có thể thu thập Advertising ID, App Set ID và dữ liệu chẩn đoán ẩn danh để phân phối quảng cáo và chống gian lận.",
+          "<strong>Google Play Services / ML Kit:</strong> hỗ trợ nhận diện văn bản (OCR) và phát hiện tài liệu ngay trên thiết bị; dịch vụ nền của Google có thể thu thập chẩn đoán kỹ thuật ẩn danh để duy trì ổn định.",
+          "<strong>Google Play Billing:</strong> khi Gói Pro được kích hoạt trong tương lai, mọi giao dịch đều được xử lý bảo mật trực tiếp qua Google Play."
+        ],
+        s5t: "5. Quyền riêng tư của trẻ em",
+        s5p: "Ứng dụng không hướng tới trẻ em dưới 13 tuổi và không chủ đích thu thập dữ liệu cá nhân từ trẻ em.",
+        s6t: "6. Liên hệ hỗ trợ",
+        s6l: [
+          `<strong>Email hỗ trợ:</strong> <a href="mailto:${EMAIL}">${EMAIL}</a>`,
+          "<strong>Địa chỉ:</strong> Bình Sơn, Quảng Ngãi, Việt Nam"
+        ],
+        disclaimer: "<strong>Lưu ý độc lập:</strong> Doc Scanner PDF là tiện ích quét và nén PDF độc lập, không đại diện hay trực thuộc bất kỳ cơ quan nhà nước hoặc cổng dịch vụ công nào.",
+        footer: "Doc Scanner PDF sử dụng các thư viện mã nguồn mở (Apache 2.0 / MIT). Xem chi tiết ghi công trong mục <strong>Cài đặt &rarr; Giấy phép mã nguồn mở</strong> của ứng dụng."
+      },
+      en: {
+        title: "Privacy Policy – Doc Scanner PDF",
+        updatedLabel: "Last updated:",
+        updatedDate: "December 28, 2026",
+        pkgLabel: "Package Name:",
+        devLabel: "Developer:",
+        devValue: "Nguyen Trung Van (ATG.Ai Studio)",
+        intro: "<strong>Doc Scanner PDF</strong> is a fast, lightweight document scanner, 2-sided ID-to-A4 merger, and PDF viewer/exporter developed by <strong>Nguyen Trung Van (ATG.Ai Studio)</strong>. We are committed to protecting your privacy.",
+        s1t: "1. 100% Offline Document Processing",
+        s1p: "All photos captured via Camera, imported from your Gallery, merged 2-sided ID/license pages, and exported PDFs are <strong>processed locally on your device</strong>. We never upload, store, or transmit your document content to external servers.",
+        s2t: "2. App Permissions",
+        s2l: [
+          "<strong>Camera:</strong> used solely to scan documents and cards and detect 4 corners on your action.",
+          "<strong>Photo Gallery / Storage:</strong> used to import images to PDF, open existing PDFs, and save or share exported files.",
+          "<strong>Notifications:</strong> optional, used to remind you before scheduled local backup cleanup.",
+          "<strong>Biometrics / PIN:</strong> optional, used to lock your local backup folder (biometric data is handled strictly by Android OS; the app never collects or stores it)."
+        ],
+        s3t: "3. Local Storage, 30-Day Auto-Cleanup &amp; Data Deletion",
+        s3l: [
+          "<strong>30-day auto-cleanup:</strong> When enabled in Settings, the app notifies you on <strong>days 27–29</strong> and automatically deletes local backup PDFs after <strong>30 days</strong>.",
+          "<strong>No account &amp; instant deletion:</strong> No sign-in is required. You may delete all data at any time by deleting files inside the app, clearing app storage in Android Settings, or uninstalling the app.",
+          "<strong>Ad controls:</strong> Reset or limit ad personalization in <em>Android Settings &rarr; Google &rarr; Ads</em>."
+        ],
+        s4t: "4. Third-Party Services &amp; SDKs",
+        s4p: "The free version integrates official Google SDKs governed by the <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener\">Google Privacy Policy</a>:",
+        s4l: [
+          "<strong>Google AdMob:</strong> serves banner, interstitial, and rewarded ads; may collect Advertising ID, App Set ID, and anonymous diagnostics for ad delivery and fraud prevention.",
+          "<strong>Google Play Services / ML Kit:</strong> powers on-device OCR and document detection; may collect anonymous technical diagnostics for reliability.",
+          "<strong>Google Play Billing:</strong> if Pro plans are enabled in future releases, transactions are processed securely via Google Play."
+        ],
+        s5t: "5. Children's Privacy",
+        s5p: "This app is not directed at children under 13 and does not knowingly collect personal information from children.",
+        s6t: "6. Contact",
+        s6l: [
+          `<strong>Support Email:</strong> <a href="mailto:${EMAIL}">${EMAIL}</a>`,
+          "<strong>Location:</strong> Binh Son, Quang Ngai, Vietnam"
+        ],
+        disclaimer: "<strong>Independent utility notice:</strong> Doc Scanner PDF is an independent PDF scanning and compression tool and is not affiliated with or endorsed by any government agency.",
+        footer: "Doc Scanner PDF uses open-source libraries (Apache 2.0 / MIT). View full attributions in <strong>Settings &rarr; Open-Source Licenses</strong> inside the app."
+      },
+      zh: {
+        title: "隐私政策 – Doc Scanner PDF",
+        updatedLabel: "最后更新：",
+        updatedDate: "2026年12月28日",
+        pkgLabel: "应用包名：",
+        devLabel: "开发者：",
+        devValue: "Nguyen Trung Van (ATG.Ai Studio)",
+        intro: "<strong>Doc Scanner PDF</strong> 是由 <strong>Nguyen Trung Van (ATG.Ai Studio)</strong> 开发的轻量级文档扫描、证件正反面合成 A4 及 PDF 查看/导出工具。我们致力于保护您的隐私。",
+        s1t: "1. 100% 本地离线处理",
+        s1p: "所有通过相机拍摄、相册导入的照片、合成的双面证件以及导出的 PDF 均<strong>直接在您的设备上本地处理</strong>。我们不会上传、存储或分享您的文档内容到任何外部服务器。",
+        s2t: "2. 应用权限",
+        s2l: [
+          "<strong>相机：</strong>仅在您主动操作时用于扫描文档、证件及自动识别四角。",
+          "<strong>相册 / 存储：</strong>用于导入图片生成 PDF、打开现有 PDF 以及保存或分享文件。",
+          "<strong>通知：</strong>可选，用于在自动清理本地备份前发送提醒。",
+          "<strong>生物识别 / PIN：</strong>可选，用于锁定本地备份文件夹（生物识别由 Android 系统安全管理，应用不会收集或存储）。"
+        ],
+        s3t: "3. 本地存储、30天自动清理与数据删除",
+        s3l: [
+          "<strong>30天自动清理：</strong>在设置中开启后，应用将在第 <strong>27–29 天</strong>提醒，并在满 <strong>30 天</strong>后自动删除旧的本地备份 PDF。",
+          "<strong>无需账号，随时删除：</strong>应用无需登录。您可以随时在应用内删除文件、在系统设置中清除应用数据或直接卸载应用。",
+          "<strong>广告控制：</strong>可在 <em>Android 设置 &rarr; Google &rarr; 广告</em> 中重置或限制个性化广告。"
+        ],
+        s4t: "4. 第三方服务与 SDK",
+        s4p: "免费版集成了受 <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener\">Google 隐私政策</a> 约束的官方 SDK：",
+        s4l: [
+          "<strong>Google AdMob：</strong>展示横幅、插页及激励广告；可能收集广告 ID、App Set ID 和匿名诊断信息。",
+          "<strong>Google Play Services / ML Kit：</strong>提供本地文字识别（OCR）和文档检测；可能收集匿名技术诊断信息以保证稳定运行。",
+          "<strong>Google Play Billing：</strong>未来如启用 Pro 订阅，所有支付均通过 Google Play 安全处理。"
+        ],
+        s5t: "5. 儿童隐私",
+        s5p: "本应用不面向 13 岁以下儿童，亦不会故意收集儿童的个人信息。",
+        s6t: "6. 联系我们",
+        s6l: [
+          `<strong>支持邮箱：</strong> <a href="mailto:${EMAIL}">${EMAIL}</a>`,
+          "<strong>地址：</strong> Binh Son, Quang Ngai, Vietnam"
+        ],
+        disclaimer: "<strong>独立工具声明：</strong>Doc Scanner PDF 是独立的 PDF 扫描与压缩工具，不隶属于任何政府机构。",
+        footer: "Doc Scanner PDF 使用开源库（Apache 2.0 / MIT）。完整署名请见应用内 <strong>设置 &rarr; 开源许可</strong>。"
+      },
+      es: {
+        title: "Política de Privacidad – Doc Scanner PDF",
+        updatedLabel: "Última actualización:",
+        updatedDate: "28 de diciembre de 2026",
+        pkgLabel: "Nombre del paquete:",
+        devLabel: "Desarrollador:",
+        devValue: "Nguyen Trung Van (ATG.Ai Studio)",
+        intro: "<strong>Doc Scanner PDF</strong> es una aplicación ligera para escanear documentos, combinar tarjetas de 2 caras en A4 y ver/exportar PDF, desarrollada por <strong>Nguyen Trung Van (ATG.Ai Studio)</strong>.",
+        s1t: "1. Procesamiento 100% sin conexión (Offline)",
+        s1p: "Todas las fotos capturadas con la cámara, importadas de la galería, tarjetas combinadas y archivos PDF exportados se <strong>procesan localmente en tu dispositivo</strong>. Nunca subimos tus documentos a servidores externos.",
+        s2t: "2. Permisos de la aplicación",
+        s2l: [
+          "<strong>Cámara:</strong> solo para escanear documentos y tarjetas y detectar sus 4 esquinas.",
+          "<strong>Galería / Almacenamiento:</strong> para importar imágenes a PDF, abrir PDF y guardar o compartir archivos.",
+          "<strong>Notificaciones:</strong> opcional, para avisar antes de la limpieza automática de copias locales.",
+          "<strong>Biometría / PIN:</strong> opcional, para bloquear la carpeta de copias locales (Android gestiona los datos biométricos)."
+        ],
+        s3t: "3. Almacenamiento local, limpieza a 30 días y eliminación",
+        s3l: [
+          "<strong>Limpieza automática a los 30 días:</strong> Si está activada en Ajustes, se envía recordatorio los días <strong>27–29</strong> y se eliminan copias locales al cumplir <strong>30 días</strong>.",
+          "<strong>Sin cuenta:</strong> Puedes eliminar todos los datos en cualquier momento borrando archivos en la app, limpiando el almacenamiento o desinstalándola.",
+          "<strong>Control de anuncios:</strong> Ajusta tu ID de publicidad en <em>Ajustes de Android &rarr; Google &rarr; Anuncios</em>."
+        ],
+        s4t: "4. Servicios y SDK de terceros",
+        s4p: "La versión gratuita integra SDK oficiales de Google sujetos a la <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener\">Política de privacidad de Google</a>:",
+        s4l: [
+          "<strong>Google AdMob:</strong> muestra anuncios y puede recopilar Advertising ID, App Set ID y diagnósticos anónimos.",
+          "<strong>Google Play Services / ML Kit:</strong> permite OCR y detección de documentos en el dispositivo.",
+          "<strong>Google Play Billing:</strong> cuando se habilite Pro, los pagos se gestionan de forma segura mediante Google Play."
+        ],
+        s5t: "5. Privacidad de los niños",
+        s5p: "Esta aplicación no está dirigida a menores de 13 años ni recopila intencionadamente sus datos personales.",
+        s6t: "6. Contacto",
+        s6l: [
+          `<strong>Correo de soporte:</strong> <a href="mailto:${EMAIL}">${EMAIL}</a>`,
+          "<strong>Ubicación:</strong> Binh Son, Quang Ngai, Vietnam"
+        ],
+        disclaimer: "<strong>Aviso independiente:</strong> Doc Scanner PDF es una utilidad independiente y no representa ni pertenece a ninguna entidad gubernamental.",
+        footer: "Doc Scanner PDF utiliza bibliotecas de código abierto (Apache 2.0 / MIT). Consulta los créditos en <strong>Ajustes &rarr; Licencias de código abierto</strong>."
+      },
+      hi: {
+        title: "गोपनीयता नीति – Doc Scanner PDF",
+        updatedLabel: "अंतिम अपडेट:",
+        updatedDate: "28 दिसंबर 2026",
+        pkgLabel: "पैकेज नाम:",
+        devLabel: "डेवलपर:",
+        devValue: "Nguyen Trung Van (ATG.Ai Studio)",
+        intro: "<strong>Doc Scanner PDF</strong> एक तेज़ और हल्का डॉक्यूमेंट स्कैनर, 2-साइडेड आईडी-टू-A4 मर्जर और PDF व्यूअर/एक्सपोर्टर है जिसे <strong>Nguyen Trung Van (ATG.Ai Studio)</strong> द्वारा विकसित किया गया है।",
+        s1t: "1. 100% ऑफ़लाइन प्रोसेसिंग",
+        s1p: "कैमरे से ली गई सभी फ़ोटो, गैलरी से चुनी गई छवियाँ, मर्ज किए गए आईडी कार्ड और PDF फ़ाइलें <strong>सीधे आपके डिवाइस पर प्रोसेस होती हैं</strong>। हम आपके दस्तावेज़ किसी बाहरी सर्वर पर अपलोड नहीं करते।",
+        s2t: "2. ऐप अनुमतियाँ",
+        s2l: [
+          "<strong>कैमरा:</strong> केवल दस्तावेज़ और कार्ड स्कैन करने तथा 4 कोनों की पहचान के लिए।",
+          "<strong>गैलरी / स्टोरेज:</strong> PDF बनाने, मौजूदा PDF खोलने और फ़ाइलें सहेजने/साझा करने के लिए।",
+          "<strong>सूचनाएँ (Notifications):</strong> वैकल्पिक, लोकल बैकअप ऑटो-क्लीनअप से पहले रिमाइंडर के लिए।",
+          "<strong>बायोमेट्रिक्स / PIN:</strong> वैकल्पिक, लोकल बैकअप फ़ोल्डर लॉक करने के लिए (बायोमेट्रिक डेटा Android OS द्वारा सुरक्षित रहता है)।"
+        ],
+        s3t: "3. लोकल स्टोरेज, 30-दिन ऑटो-क्लीनअप और डेटा हटाना",
+        s3l: [
+          "<strong>30-दिन ऑटो-क्लीनअप:</strong> सेटिंग्स में चालू करने पर <strong>दिन 27–29</strong> पर रिमाइंडर मिलता है और <strong>30 दिन</strong> बाद पुराने बैकअप हट जाते हैं।",
+          "<strong>कोई खाता नहीं:</strong> आप ऐप में फ़ाइलें हटाकर, ऐप स्टोरेज साफ़ करके या ऐप अनइंस्टॉल करके कभी भी डेटा हटा सकते हैं।",
+          "<strong>विज्ञापन नियंत्रण:</strong> <em>Android सेटिंग्स &rarr; Google &rarr; विज्ञापन</em> में Advertising ID नियंत्रित करें।"
+        ],
+        s4t: "4. तृतीय-पक्ष सेवाएँ और SDK",
+        s4p: "निःशुल्क संस्करण आधिकारिक Google SDK का उपयोग करता है (<a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener\">Google गोपनीयता नीति</a>):",
+        s4l: [
+          "<strong>Google AdMob:</strong> विज्ञापन दिखाता है; Advertising ID, App Set ID और अनाम डायग्नोस्टिक्स एकत्र कर सकता है।",
+          "<strong>Google Play Services / ML Kit:</strong> डिवाइस पर OCR और डॉक्यूमेंट डिटेक्शन के लिए।",
+          "<strong>Google Play Billing:</strong> भविष्य में Pro चालू होने पर भुगतान Google Play के माध्यम से सुरक्षित रूप से होगा।"
+        ],
+        s5t: "5. बच्चों की गोपनीयता",
+        s5p: "यह ऐप 13 वर्ष से कम आयु के बच्चों के लिए नहीं है और जानबूझकर उनसे व्यक्तिगत डेटा एकत्र नहीं करता।",
+        s6t: "6. संपर्क करें",
+        s6l: [
+          `<strong>सपोर्ट ईमेल:</strong> <a href="mailto:${EMAIL}">${EMAIL}</a>`,
+          "<strong>स्थान:</strong> Binh Son, Quang Ngai, Vietnam"
+        ],
+        disclaimer: "<strong>स्वतंत्र ऐप सूचना:</strong> Doc Scanner PDF एक स्वतंत्र PDF स्कैनिंग टूल है और किसी भी सरकारी एजेंसी से संबद्ध नहीं है।",
+        footer: "Doc Scanner PDF ओपन-सोर्स लाइब्रेरी (Apache 2.0 / MIT) का उपयोग करता है। विवरण ऐप की <strong>सेटिंग्स &rarr; ओपन-सोर्स लाइसेंस</strong> में देखें।"
+      },
+      ar: {
+        title: "سياسة الخصوصية – Doc Scanner PDF",
+        updatedLabel: "آخر تحديث:",
+        updatedDate: "28 ديسمبر 2026",
+        pkgLabel: "اسم الحزمة:",
+        devLabel: "المطور:",
+        devValue: "Nguyen Trung Van (ATG.Ai Studio)",
+        intro: "تطبيق <strong>Doc Scanner PDF</strong> أداة سريعة وخفيفة لمسح المستندات ودمج وجهي البطاقة في صفحة A4 وعرض/تصدير ملفات PDF، من تطوير <strong>Nguyen Trung Van (ATG.Ai Studio)</strong>.",
+        s1t: "1. معالجة المستندات 100% دون إنترنت",
+        s1p: "تتم معالجة جميع الصور الملتقطة بالكاميرا أو المختارة من المعرض وملفات PDF المصدرة <strong>محلياً على جهازك بالكامل</strong>. نحن لا نرفع أو نخزن مستنداتك على أي خوادم خارجية.",
+        s2t: "2. أذونات التطبيق",
+        s2l: [
+          "<strong>الكاميرا:</strong> تُستخدم فقط لمسح المستندات والبطاقات واكتشاف الزوايا الأربع.",
+          "<strong>المعرض / التخزين:</strong> لاستيراد الصور وتحويلها إلى PDF وفتح الملفات وحفظها أو مشاركتها.",
+          "<strong>الإشعارات:</strong> اختيارية، للتذكير قبل التنظيف التلقائي للنسخ الاحتياطية المحلية.",
+          "<strong>البصمة / رمز PIN:</strong> اختيارية، لقفل مجلد النسخ الاحتياطي المحلي (تُدار بيانات البصمة عبر نظام Android)."
+        ],
+        s3t: "3. التخزين المحلي والتنظيف بعد 30 يوماً وحذف البيانات",
+        s3l: [
+          "<strong>التنظيف التلقائي بعد 30 يوماً:</strong> عند تفعيله في الإعدادات، يتم التذكير في الأيام <strong>27–29</strong> وحذف النسخ المحلية القديمة بعد <strong>30 يوماً</strong>.",
+          "<strong>دون حساب:</strong> يمكنك حذف جميع البيانات في أي وقت عبر حذف الملفات أو مسح تخزين التطبيق أو إلغاء تثبيته.",
+          "<strong>التحكم بالإعلانات:</strong> يمكنك إدارة معرّف الإعلانات من <em>إعدادات Android &rarr; Google &rarr; الإعلانات</em>."
+        ],
+        s4t: "4. خدمات الطرف الثالث وحزم SDK",
+        s4p: "تتضمن النسخة المجانية حزم Google الرسمية الخاضعة لـ <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener\">سياسة خصوصية Google</a>:",
+        s4l: [
+          "<strong>Google AdMob:</strong> لعرض الإعلانات، وقد يجمع معرّف الإعلانات وبيانات تشخيص مجهولة.",
+          "<strong>Google Play Services / ML Kit:</strong> للتعرف على النصوص (OCR) واكتشاف المستندات على الجهاز.",
+          "<strong>Google Play Billing:</strong> عند تفعيل باقة Pro مستقبلاً، تتم المدفوعات بأمان عبر Google Play."
+        ],
+        s5t: "5. خصوصية الأطفال",
+        s5p: "هذا التطبيق غير موجه للأطفال دون سن 13 عاماً ولا يجمع بياناتهم الشخصية عن قصد.",
+        s6t: "6. التواصل معنا",
+        s6l: [
+          `<strong>البريد الإلكتروني:</strong> <a href="mailto:${EMAIL}">${EMAIL}</a>`,
+          "<strong>الموقع:</strong> Binh Son, Quang Ngai, Vietnam"
+        ],
+        disclaimer: "<strong>إشعار استقلالية:</strong> Doc Scanner PDF أداة مستقلة ولا يمثل أو يتبع أي جهة حكومية.",
+        footer: "يستخدم التطبيق مكتبات مفتوحة المصدر (Apache 2.0 / MIT). التفاصيل داخل <strong>الإعدادات &rarr; تراخيص المصادر المفتوحة</strong>."
+      },
+      fr: {
+        title: "Politique de confidentialité – Doc Scanner PDF",
+        updatedLabel: "Dernière mise à jour :",
+        updatedDate: "28 décembre 2026",
+        pkgLabel: "Nom du package :",
+        devLabel: "Développeur :",
+        devValue: "Nguyen Trung Van (ATG.Ai Studio)",
+        intro: "<strong>Doc Scanner PDF</strong> est un utilitaire léger pour numériser des documents, fusionner des cartes recto/verso sur A4 et afficher/exporter des PDF, développé par <strong>Nguyen Trung Van (ATG.Ai Studio)</strong>.",
+        s1t: "1. Traitement 100 % hors ligne",
+        s1p: "Toutes les photos capturées, importées de la galerie, cartes fusionnées et fichiers PDF exportés sont <strong>traités localement sur votre appareil</strong>. Aucun document n'est envoyé vers des serveurs externes.",
+        s2t: "2. Autorisations de l'application",
+        s2l: [
+          "<strong>Appareil photo :</strong> uniquement pour scanner des documents et détecter les 4 coins.",
+          "<strong>Galerie / Stockage :</strong> pour importer des images, ouvrir des PDF et enregistrer/partager des fichiers.",
+          "<strong>Notifications :</strong> facultatives, pour rappeler avant le nettoyage automatique des sauvegardes.",
+          "<strong>Biométrie / PIN :</strong> facultatifs, pour verrouiller le dossier de sauvegarde local (données biométriques gérées par Android)."
+        ],
+        s3t: "3. Stockage local, suppression à 30 jours &amp; contrôle",
+        s3l: [
+          "<strong>Nettoyage automatique après 30 jours :</strong> Une fois activé, des rappels sont envoyés les jours <strong>27–29</strong> puis les sauvegardes de <strong>30 jours</strong> sont supprimées.",
+          "<strong>Sans compte :</strong> Supprimez vos données à tout moment en effaçant les fichiers, le stockage de l'app ou en la désinstallant.",
+          "<strong>Publicités :</strong> Gérez votre identifiant publicitaire dans <em>Paramètres Android &rarr; Google &rarr; Annonces</em>."
+        ],
+        s4t: "4. Services et SDK tiers",
+        s4p: "La version gratuite intègre des SDK officiels de Google (<a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener\">Politique de confidentialité Google</a>) :",
+        s4l: [
+          "<strong>Google AdMob :</strong> diffuse des annonces et peut collecter Advertising ID, App Set ID et diagnostics anonymes.",
+          "<strong>Google Play Services / ML Kit :</strong> assure l'OCR et la détection de documents sur l'appareil.",
+          "<strong>Google Play Billing :</strong> lorsque Pro sera activé, les paiements passeront par Google Play."
+        ],
+        s5t: "5. Confidentialité des enfants",
+        s5p: "Cette application ne s'adresse pas aux enfants de moins de 13 ans et ne collecte pas sciemment leurs données.",
+        s6t: "6. Contact",
+        s6l: [
+          `<strong>E-mail :</strong> <a href="mailto:${EMAIL}">${EMAIL}</a>`,
+          "<strong>Adresse :</strong> Binh Son, Quang Ngai, Vietnam"
+        ],
+        disclaimer: "<strong>Avis d'indépendance :</strong> Doc Scanner PDF est un utilitaire indépendant et n'est affilié à aucune administration publique.",
+        footer: "Doc Scanner PDF utilise des bibliothèques open source (Apache 2.0 / MIT). Détails dans <strong>Paramètres &rarr; Licences open source</strong>."
+      },
+      ru: {
+        title: "Политика конфиденциальности – Doc Scanner PDF",
+        updatedLabel: "Обновлено:",
+        updatedDate: "28 декабря 2026 г.",
+        pkgLabel: "Имя пакета:",
+        devLabel: "Разработчик:",
+        devValue: "Nguyen Trung Van (ATG.Ai Studio)",
+        intro: "<strong>Doc Scanner PDF</strong> — лёгкое приложение для сканирования документов, объединения двух сторон карт на A4 и просмотра/экспорта PDF, созданное <strong>Nguyen Trung Van (ATG.Ai Studio)</strong>.",
+        s1t: "1. 100% офлайн-обработка",
+        s1p: "Все снимки с камеры, изображения из галереи, объединённые карты и экспортированные PDF <strong>обрабатываются локально на вашем устройстве</strong> и не отправляются на внешние серверы.",
+        s2t: "2. Разрешения приложения",
+        s2l: [
+          "<strong>Камера:</strong> только для сканирования документов и определения 4 углов.",
+          "<strong>Галерея / Память:</strong> для импорта изображений в PDF, открытия PDF и сохранения/отправки файлов.",
+          "<strong>Уведомления:</strong> по желанию, для напоминаний перед автоочисткой резервных копий.",
+          "<strong>Биометрия / PIN:</strong> по желанию, для защиты локальной папки копий (биометрия управляется Android)."
+        ],
+        s3t: "3. Локальное хранение, автоочистка через 30 дней и удаление",
+        s3l: [
+          "<strong>Автоочистка 30 дней:</strong> При включении в Настройках напоминания приходят на <strong>27–29 день</strong>, а копии старше <strong>30 дней</strong> удаляются.",
+          "<strong>Без аккаунта:</strong> Данные можно удалить в любой момент в приложении, в настройках Android или удалив приложение.",
+          "<strong>Реклама:</strong> Управляйте Advertising ID в <em>Настройках Android &rarr; Google &rarr; Реклама</em>."
+        ],
+        s4t: "4. Сторонние SDK и сервисы",
+        s4p: "Бесплатная версия использует официальные SDK Google (<a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener\">Политика конфиденциальности Google</a>):",
+        s4l: [
+          "<strong>Google AdMob:</strong> показ рекламы; может собирать Advertising ID, App Set ID и анонимную диагностику.",
+          "<strong>Google Play Services / ML Kit:</strong> локальное распознавание текста (OCR) и документов.",
+          "<strong>Google Play Billing:</strong> при включении Pro оплата обрабатывается напрямую через Google Play."
+        ],
+        s5t: "5. Конфиденциальность детей",
+        s5p: "Приложение не предназначено для детей младше 13 лет и намеренно не собирает их персональные данные.",
+        s6t: "6. Контакты",
+        s6l: [
+          `<strong>Email поддержки:</strong> <a href="mailto:${EMAIL}">${EMAIL}</a>`,
+          "<strong>Адрес:</strong> Binh Son, Quang Ngai, Vietnam"
+        ],
+        disclaimer: "<strong>Уведомление:</strong> Doc Scanner PDF — независимый инструмент и не связан с какими-либо государственными органами.",
+        footer: "Используются библиотеки с открытым кодом (Apache 2.0 / MIT). Подробнее в <strong>Настройки &rarr; Лицензии открытого ПО</strong>."
+      },
+      ja: {
+        title: "プライバシーポリシー – Doc Scanner PDF",
+        updatedLabel: "最終更新日：",
+        updatedDate: "2026年12月28日",
+        pkgLabel: "パッケージ名：",
+        devLabel: "開発者：",
+        devValue: "Nguyen Trung Van (ATG.Ai Studio)",
+        intro: "<strong>Doc Scanner PDF</strong> は、<strong>Nguyen Trung Van (ATG.Ai Studio)</strong> が開発した高速・軽量なドキュメントスキャン、両面カードA4結合、PDF閲覧・書き出しアプリです。",
+        s1t: "1. 100% オフライン処理",
+        s1p: "カメラ撮影画像、ギャラリーから選択した画像、結合した両面カード、書き出したPDFは<strong>すべて端末内でローカル処理</strong>されます。外部サーバーへの送信・保存は行いません。",
+        s2t: "2. アプリの権限",
+        s2l: [
+          "<strong>カメラ：</strong>ドキュメントやカードのスキャン、4隅の自動検出のみに使用します。",
+          "<strong>ギャラリー／ストレージ：</strong>PDF作成、既存PDFの閲覧、保存・共有に使用します。",
+          "<strong>通知：</strong>任意。ローカルバックアップ自動削除前のリマインダーに使用します。",
+          "<strong>生体認証／PIN：</strong>任意。ローカルバックアップフォルダの保護に使用します（生体情報はAndroid OSが管理）。"
+        ],
+        s3t: "3. ローカル保存・30日自動整理・データ削除",
+        s3l: [
+          "<strong>30日自動整理：</strong>設定で有効にすると<strong>27〜29日目</strong>に通知し、<strong>30日</strong>経過したローカルバックアップを自動削除します。",
+          "<strong>アカウント不要：</strong>アプリ内での削除、ストレージ消去、またはアンインストールでいつでも全データを削除できます。",
+          "<strong>広告管理：</strong><em>Android設定 &rarr; Google &rarr; 広告</em> から広告IDをリセット／制限できます。"
+        ],
+        s4t: "4. サードパーティ製SDK",
+        s4p: "無料版では <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener\">Google プライバシーポリシー</a> に準拠する公式SDKを利用しています：",
+        s4l: [
+          "<strong>Google AdMob：</strong>広告配信のため、広告ID・App Set ID・匿名の診断情報を収集する場合があります。",
+          "<strong>Google Play Services / ML Kit：</strong>端末内OCRおよび文書検出を提供します。",
+          "<strong>Google Play Billing：</strong>今後Proプランを有効にする場合、決済はGoogle Play経由で安全に処理されます。"
+        ],
+        s5t: "5. お子様のプライバシー",
+        s5p: "本アプリは13歳未満のお子様を対象としておらず、意図的に個人情報を収集しません。",
+        s6t: "6. お問い合わせ",
+        s6l: [
+          `<strong>サポートメール：</strong> <a href="mailto:${EMAIL}">${EMAIL}</a>`,
+          "<strong>所在地：</strong> Binh Son, Quang Ngai, Vietnam"
+        ],
+        disclaimer: "<strong>独立ツールに関する表記：</strong>Doc Scanner PDF は独立したPDFスキャンアプリであり、政府機関・公的機関とは一切関係ありません。",
+        footer: "本アプリはオープンソースライブラリ（Apache 2.0 / MIT）を使用しています。詳細はアプリ内の <strong>設定 &rarr; オープンソースライセンス</strong> をご確認ください。"
+      },
+      ko: {
+        title: "개인정보 처리방침 – Doc Scanner PDF",
+        updatedLabel: "최종 업데이트:",
+        updatedDate: "2026년 12월 28일",
+        pkgLabel: "패키지 이름:",
+        devLabel: "개발자:",
+        devValue: "Nguyen Trung Van (ATG.Ai Studio)",
+        intro: "<strong>Doc Scanner PDF</strong>는 <strong>Nguyen Trung Van (ATG.Ai Studio)</strong>가 개발한 빠르고 가벼운 문서 스캔, 신분증 양면 A4 병합 및 PDF 뷰어/내보내기 앱입니다.",
+        s1t: "1. 100% 오프라인 처리",
+        s1p: "카메라 촬영 사진, 갤러리에서 가져온 이미지, 병합된 양면 카드, 내보낸 PDF는 <strong>모두 기기 내에서 로컬로 처리</strong>됩니다. 외부 서버로 문서를 업로드하거나 저장하지 않습니다.",
+        s2t: "2. 앱 권한",
+        s2l: [
+          "<strong>카메라:</strong> 문서·카드 스캔 및 4모서리 자동 감지에만 사용합니다.",
+          "<strong>갤러리 / 저장소:</strong> 이미지의 PDF 변환, 기존 PDF 열기, 저장 및 공유에 사용합니다.",
+          "<strong>알림:</strong> 선택 사항이며, 로컬 백업 자동 정리 전 알림에 사용합니다.",
+          "<strong>생체 인증 / PIN:</strong> 선택 사항이며, 로컬 백업 폴더 잠금에 사용합니다(생체 정보는 Android OS가 관리)."
+        ],
+        s3t: "3. 로컬 저장, 30일 자동 정리 및 데이터 삭제",
+        s3l: [
+          "<strong>30일 자동 정리:</strong> 설정에서 켜면 <strong>27~29일차</strong>에 알림을 보내고 <strong>30일</strong>이 지난 로컬 백업을 자동 삭제합니다.",
+          "<strong>계정 불필요:</strong> 앱 내 파일 삭제, 저장소 지우기 또는 앱 삭제로 언제든 데이터를 삭제할 수 있습니다.",
+          "<strong>광고 제어:</strong> <em>Android 설정 &rarr; Google &rarr; 광고</em>에서 광고 ID를 재설정하거나 제한할 수 있습니다."
+        ],
+        s4t: "4. 타사 서비스 및 SDK",
+        s4p: "무료 버전은 <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener\">Google 개인정보 처리방침</a>이 적용되는 공식 SDK를 사용합니다:",
+        s4l: [
+          "<strong>Google AdMob:</strong> 광고 제공을 위해 광고 ID, App Set ID 및 익명 진단 정보를 수집할 수 있습니다.",
+          "<strong>Google Play Services / ML Kit:</strong> 기기 내 OCR 및 문서 감지를 지원합니다.",
+          "<strong>Google Play Billing:</strong> 향후 Pro 요금제 활성화 시 결제는 Google Play에서 안전하게 처리됩니다."
+        ],
+        s5t: "5. 아동 개인정보 보호",
+        s5p: "본 앱은 만 13세 미만 아동을 대상으로 하지 않으며 의도적으로 아동의 개인정보를 수집하지 않습니다.",
+        s6t: "6. 문의",
+        s6l: [
+          `<strong>지원 이메일:</strong> <a href="mailto:${EMAIL}">${EMAIL}</a>`,
+          "<strong>위치:</strong> Binh Son, Quang Ngai, Vietnam"
+        ],
+        disclaimer: "<strong>독립 앱 안내:</strong> Doc Scanner PDF는 독립적인 PDF 스캔 유틸리티이며 어떠한 정부 기관과도 제휴하지 않습니다.",
+        footer: "오픈소스 라이브러리(Apache 2.0 / MIT)를 사용합니다. 자세한 내용은 앱의 <strong>설정 &rarr; 오픈소스 라이선스</strong>에서 확인하세요."
+      }
+    };
+
+    const langBar = document.getElementById("langBar");
+    const content = document.getElementById("content");
+
+    function render(code) {
+      const langMeta = LANGS.find(l => l.code === code) || LANGS[0];
+      const p = POLICIES[langMeta.code] || POLICIES.vi;
+      document.documentElement.lang = langMeta.code;
+      document.documentElement.dir = langMeta.dir;
+      document.title = p.title + " (ATG.Ai Studio)";
+
+      localStorage.setItem("dsp_privacy_lang", langMeta.code);
+
+      langBar.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.code === langMeta.code);
+      });
+
+      const listHtml = arr => "<ul>" + arr.map(item => `<li>${item}</li>`).join("") + "</ul>";
+
+      content.innerHTML = `
+        <h1>${p.title}</h1>
+        <div class="meta">
+          <div><strong>${p.updatedLabel}</strong> ${p.updatedDate}</div>
+          <div><strong>${p.pkgLabel}</strong> <code>${PKG}</code></div>
+          <div><strong>${p.devLabel}</strong> ${p.devValue}</div>
+        </div>
+        <p>${p.intro}</p>
+        <h2>${p.s1t}</h2>
+        <p>${p.s1p}</p>
+        <h2>${p.s2t}</h2>
+        ${listHtml(p.s2l)}
+        <h2>${p.s3t}</h2>
+        ${listHtml(p.s3l)}
+        <h2>${p.s4t}</h2>
+        <p>${p.s4p}</p>
+        ${listHtml(p.s4l)}
+        <h2>${p.s5t}</h2>
+        <p>${p.s5p}</p>
+        <h2>${p.s6t}</h2>
+        ${listHtml(p.s6l)}
+        <div class="note">${p.disclaimer}</div>
+        <footer>${p.footer}</footer>
+      `;
+    }
+
+    LANGS.forEach(l => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "lang-btn";
+      btn.dataset.code = l.code;
+      btn.textContent = l.label;
+      btn.addEventListener("click", () => render(l.code));
+      langBar.appendChild(btn);
+    });
+
+    const saved = localStorage.getItem("dsp_privacy_lang");
+    const browser = (navigator.language || "vi").slice(0, 2).toLowerCase();
+    const initial = LANGS.some(l => l.code === saved)
+      ? saved
+      : (LANGS.some(l => l.code === browser) ? browser : "en");
+    render(initial);
+  </script>
 </body>
 </html>
